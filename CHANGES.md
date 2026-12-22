@@ -11,6 +11,9 @@ Based on [rear16/ESP-DOOM](https://github.com/rear16/ESP-DOOM/tree/92bd5c3968197
 - Music and the sound mixer no longer use the same data at the same time (`DoomSound.cpp`).
 - The volume scale reaches the real maximum and shows a percentage (`d_main.c`, `m_menu.c`).
 - Saves get a name by themselves, because the console has no keyboard (`m_menu.c`).
+- Hold Start (Y) and press L, R or B to change weapons or open the map (`DoomGlue.cpp`, `m_controls.c`).
+- The select button answers "yes" to questions that expect a keyboard (`m_menu.c`).
+- Quit Game restarts the game (`i_system.c`, `doomgeneric.h`, `DoomGlue.cpp`).
 - The path of the save folder is corrected (`m_config.c`).
 - Diagnostic messages of the music synthesizer are off by default (`mus_synth.cpp`).
 

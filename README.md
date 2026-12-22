@@ -4,13 +4,13 @@ Classic DOOM on [Kodeck](https://kodeck.tech), a handheld ESP32-S3 console. The 
 
 [![DOOM running on Kodeck](https://i.ytimg.com/vi/IwVsvQwuJd0/hqdefault.jpg)](https://www.youtube.com/shorts/IwVsvQwuJd0)
 
-[Video](https://www.youtube.com/shorts/IwVsvQwuJd0) · [Download for Windows](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.1.0/Kodeck-DOOM-ILI9341V-Windows.zip) · [All releases](https://github.com/kodeckproject/kodeck-doom/releases) · [Русская версия](README_RU.md)
+[Video](https://www.youtube.com/shorts/IwVsvQwuJd0) · [Download for Windows](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.2.0/Kodeck-DOOM-Windows.zip) · [All releases](https://github.com/kodeckproject/kodeck-doom/releases) · [Русская версия](README_RU.md)
 
 ## Install
 
 You need a Kodeck board v0.5, a USB data cable, Windows, [Python](https://www.python.org/downloads/windows/) 3.10 or newer, and an internet connection.
 
-1. Download [Kodeck-DOOM-ILI9341V-Windows.zip](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.1.0/Kodeck-DOOM-ILI9341V-Windows.zip) and unpack it.
+1. Download [Kodeck-DOOM-Windows.zip](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.2.0/Kodeck-DOOM-Windows.zip) and unpack it.
 2. Close the Arduino Serial Monitor and unplug other ESP32 boards.
 3. Hold **Y**, connect the console to the computer, then let go of **Y**.
 4. Run `Install-Kodeck-DOOM.cmd` and press Enter when it asks.
@@ -45,15 +45,15 @@ This replaces only the program. Settings, saves and game data stay.
 | A | Fire | - |
 | B | Open doors, use switches | - |
 | L / R | Step left / right | - |
-| Y | - | Select |
-| X | Open the menu | Close the menu |
+| Y | Hold for the combinations below | Select, answer "yes" |
+| X | Open the menu | Close the menu, answer "no" |
+| Y + R | Next weapon | - |
+| Y + L | Previous weapon | - |
+| Y + B | Open or close the map | - |
 
-The volume of music and effects is under Options > Sound Volume. Choosing a save slot saves at once and overwrites what was there.
+For a combination, hold Y first and then press the second button. Do not hold Y while switching the console on.
 
-## Known limits
-
-- Questions that say "press y or n" cannot be answered with "yes": the game waits for a keyboard. So the Nightmare difficulty and End Game do not work yet. X answers "no".
-- There is no button for changing weapons or for the map.
+The volume of music and effects is under Options > Sound Volume. Choosing a save slot saves at once and overwrites what was there. Quit Game starts the game again from the title screen.
 
 ## If something goes wrong
 
@@ -70,7 +70,7 @@ The volume of music and effects is under Options > Sound Volume. Choosing a save
 With [Arduino CLI](https://arduino.github.io/arduino-cli/), from the root of this repository:
 
 ~~~sh
-arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core install esp32:esp32@3.3.13 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli lib install "LovyanGFX@1.3.1"
 arduino-cli compile --fqbn esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,CDCOnBoot=cdc,PartitionScheme=app3M_fat9M_16MB --libraries libraries --output-dir out KodeckDoom
 python prepare-release.py

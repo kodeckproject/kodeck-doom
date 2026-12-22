@@ -4,13 +4,13 @@
 
 [![DOOM на Kodeck](https://i.ytimg.com/vi/IwVsvQwuJd0/hqdefault.jpg)](https://www.youtube.com/shorts/IwVsvQwuJd0)
 
-[Видео](https://www.youtube.com/shorts/IwVsvQwuJd0) · [Скачать для Windows](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.1.0/Kodeck-DOOM-ILI9341V-Windows.zip) · [Все версии](https://github.com/kodeckproject/kodeck-doom/releases) · [English version](README.md)
+[Видео](https://www.youtube.com/shorts/IwVsvQwuJd0) · [Скачать для Windows](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.2.0/Kodeck-DOOM-Windows.zip) · [Все версии](https://github.com/kodeckproject/kodeck-doom/releases) · [English version](README.md)
 
 ## Установка
 
 Нужны плата Kodeck v0.5, USB-кабель с передачей данных, Windows, [Python](https://www.python.org/downloads/windows/) 3.10 или новее и интернет.
 
-1. Скачайте [Kodeck-DOOM-ILI9341V-Windows.zip](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.1.0/Kodeck-DOOM-ILI9341V-Windows.zip) и распакуйте.
+1. Скачайте [Kodeck-DOOM-Windows.zip](https://github.com/kodeckproject/kodeck-doom/releases/download/v0.2.0/Kodeck-DOOM-Windows.zip) и распакуйте.
 2. Закройте монитор порта Arduino и отключите другие платы ESP32.
 3. Зажмите **Y**, подключите консоль к компьютеру и отпустите **Y**.
 4. Запустите `Install-Kodeck-DOOM.cmd` и нажмите Enter, когда он попросит.
@@ -45,15 +45,17 @@ Install-Kodeck-DOOM.cmd --update-only
 | A | огонь | — |
 | B | двери и переключатели | — |
 | L / R | шаг влево / вправо | — |
-| Y | — | выбрать |
-| X | открыть меню | закрыть меню |
+| Y | держать для комбинаций ниже | выбрать, ответить «да» |
+| X | открыть меню | закрыть меню, ответить «нет» |
+| Y + R | следующее оружие | — |
+| Y + L | предыдущее оружие | — |
+| Y + B | открыть или закрыть карту | — |
+
+В комбинации сначала зажми Y, потом нажми вторую кнопку. При включении консоли Y не держи.
+
+Quit Game запускает игру заново с заставки.
 
 Громкость музыки и звуков: Options → Sound Volume. При выборе ячейки сохранения игра записывается сразу, поверх прежней.
-
-## Что пока не работает
-
-- На вопросы «press y or n» нельзя ответить «да»: игра ждёт клавиатуру. Поэтому сложность Nightmare и пункт End Game пока недоступны. X отвечает «нет».
-- Нет кнопок для смены оружия и карты.
 
 ## Если что-то не так
 
