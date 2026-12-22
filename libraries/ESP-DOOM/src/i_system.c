@@ -47,6 +47,7 @@
 #include "i_video.h"
 
 #include "i_system.h"
+#include "doomgeneric.h"
 
 #include "w_wad.h"
 #include "z_zone.h"
@@ -245,23 +246,8 @@ void I_BindVariables(void)
 
 void I_Quit (void)
 {
-    atexit_listentry_t *entry;
-
-    // Run through all exit functions
- 
-    entry = exit_funcs; 
-
-    while (entry != NULL)
-    {
-        entry->func();
-        entry = entry->next;
-    }
-
-#if ORIGCODE
-    SDL_Quit();
-
-    exit(0);
-#endif
+    // There is nothing to quit to on a console: restart the game.
+    DG_Restart();
 }
 
 #if !defined(_WIN32) && !defined(__MACOSX__) && !defined(__DJGPP__)

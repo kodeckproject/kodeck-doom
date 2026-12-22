@@ -207,6 +207,29 @@ static const ButtonMap KEYMAP[] =
     { DoomButton::StrafeRight, KEY_STRAFE_R },
 };
 
+// Hold Start and press a second button. The second button then does
+// this instead of its usual action.
+static const ButtonMap CHORDS[] =
+{
+    { DoomButton::StrafeLeft,  '['     },  // previous weapon
+    { DoomButton::StrafeRight, ']'     },  // next weapon
+    { DoomButton::B,           KEY_TAB },  // map on / off
+};
+
+static bool PushChord(DoomButton button)
+{
+    if (!DG_Input->down(DoomButton::Start)) return false;
+
+    for (auto& c : CHORDS)
+    {
+        if (c.button != button) continue;
+        QueuePush(c.key, 1);
+        QueuePush(c.key, 0);
+        return true;
+    }
+    return false;
+}
+
 static constexpr uint32_t POLL_INTERVAL_MS = 5;
 static uint32_t lastPoll = 0;
 
@@ -216,7 +239,10 @@ static void PollInput()
 
     for (auto& m : KEYMAP)
     {
-        if (DG_Input->pressed(m.button))       QueuePush(m.key, 1);
+        if (DG_Input->pressed(m.button))
+        {
+            if (!PushChord(m.button)) QueuePush(m.key, 1);
+        }
         else if (DG_Input->released(m.button)) QueuePush(m.key, 0);
     }
 }
@@ -286,6 +312,18 @@ int DG_GetKey(int* pressed, unsigned char* key)
 }
 
 void DG_SetWindowTitle(const char*) {}
+
+// "Quit Game": start again from the title screen. Start can share a pin
+// with BOOT, so wait until it is released.
+void DG_Restart()
+{
+    while (DG_Input && DG_Input->down(DoomButton::Start))
+    {
+        delay(10);
+        DG_Input->update();
+    }
+    ESP.restart();
+}
 
 // ------------------------------------------------------------------
 //  Lifecycle

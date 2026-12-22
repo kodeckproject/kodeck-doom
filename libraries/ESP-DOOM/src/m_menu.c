@@ -1631,6 +1631,10 @@ doom_boolean M_Responder (event_t* ev)
     {
 	if (messageNeedsInput)
         {
+            // No keyboard: the menu "select" button means yes.
+            if (key == key_menu_forward)
+                key = key_menu_confirm;
+
             if (key != ' ' && key != KEY_ESCAPE
              && key != key_menu_confirm && key != key_menu_abort)
             {
