@@ -1,0 +1,9 @@
+#pragma once
+#define DOOM_PANEL_W 320
+#define DOOM_PANEL_H 240
+#define DOOM_VIEWPORT_W 320
+#define DOOM_VIEWPORT_H 240
+#define DOOM_VIEWPORT_X 0
+#define DOOM_VIEWPORT_Y 0
+
+#define DOOM_MUSIC_SYNTH 1
